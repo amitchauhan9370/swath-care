@@ -32,8 +32,10 @@ import General_physician from "./General_physician.svg";
 import Gynecologist from "./Gynecologist.svg";
 import Neurologist from "./Neurologist.svg";
 import Pediatricians from "./Pediatricians.svg";
+import DocLogo from "./DocLogo.svg";
 
 export const assets = {
+  DocLogo,
   logo,
   profile_pic,
   dropdown_icon,

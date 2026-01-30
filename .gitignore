@@ -128,3 +128,22 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Agentic AI
+.gemini/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Ensure nested envs are definitely ignored (redundancy for safety)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Local test scripts
+testEmail.js

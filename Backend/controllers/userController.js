@@ -7,6 +7,7 @@ import { v2 as cloudinary } from "cloudinary";
 import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 import razorpay from "razorpay";
+import { sendAppointmentEmail } from "../config/emailHelper.js";
 // API for register user
 
 const registerUser = async (req, res) => {
@@ -190,6 +191,16 @@ const bookAppointment = async (req, res) => {
     //save new slots data in docdata
 
     await doctorModel.findByIdAndUpdate(docId, { slots_booked });
+
+    // Send email notification
+    await sendAppointmentEmail({
+      userEmail: userData.email,
+      userName: userData.name,
+      doctorEmail: docData.email,
+      doctorName: docData.name,
+      appointmentDate: slotDate,
+      appointmentTime: slotTime,
+    });
 
     res.json({ success: true, message: "Appointment Booked" });
   } catch (error) {

@@ -230,7 +230,7 @@ const seedDoctors = async () => {
 
         const doctorsWithData = doctors.map((doc, index) => ({
             ...doc,
-            email: `doctor${index + 1}@prescripto.com`,
+            email: `doctor${index + 1}@swasthcare.com`,
             password: hashedPassword,
             image: doc.image || "https://placehold.co/400", // Use mapped image or placeholder
             date: Date.now(),

@@ -20,9 +20,9 @@ const DoctorAppointments = () => {
   }, [dToken]);
   return (
     <div className="w-full max-w-6xl m-5">
-      <p className="mb-3 text-lg font-medium">All Appointments</p>
-      <div className="bg-white border rounded text-sm max-h-[80vh] min-h-[50vh] overflow-y-scroll ">
-        <div className="max-sm:hidden grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_1fr] gap-1 py-3 px-6 border-b">
+      <p className="mb-3 text-lg font-medium dark:text-gray-200">All Appointments</p>
+      <div className="bg-white dark:bg-gray-800 border dark:border-gray-700 rounded text-sm max-h-[80vh] min-h-[50vh] overflow-y-scroll ">
+        <div className="max-sm:hidden grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_1fr] gap-1 py-3 px-6 border-b dark:border-gray-700 dark:text-gray-300">
           <p>#</p>
           <p>Patient</p>
           <p>Payment</p>
@@ -33,7 +33,7 @@ const DoctorAppointments = () => {
         </div>
         {appointments.map((item, index) => (
           <div
-            className="flex flex-wrap justify-between max-sm:gap-5 max-sm:text-base sm:grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_1fr] gap-1 items-center text-gray-500 py-3 px-6 border-b hover:bg-gray-50 "
+            className="flex flex-wrap justify-between max-sm:gap-5 max-sm:text-base sm:grid grid-cols-[0.5fr_2fr_1fr_1fr_3fr_1fr_1fr] gap-1 items-center text-gray-500 py-3 px-6 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-400 "
             key={index}
           >
             <p className="max-sm:hidden ">{index + 1}</p>

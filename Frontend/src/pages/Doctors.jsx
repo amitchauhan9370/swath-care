@@ -23,7 +23,7 @@ const Doctors = () => {
   }, [doctors, speciality]);
   return (
     <div>
-      <p className="text-gray-600">Browse through the doctors specialist.</p>
+      <p className="text-gray-600 dark:text-gray-300">Browse through the doctors specialist.</p>
       <div className="flex">
         <div className="flex items-start gap-5 mt-5">
           <button
@@ -34,7 +34,7 @@ const Doctors = () => {
             Filter
           </button>
           <div
-            className={`flex-col gap-4 text-sm text-gray-600  ${showFilter ? "flex" : "hidden sm:flex"
+            className={`flex-col gap-4 text-sm text-gray-600 dark:text-gray-300 ${showFilter ? "flex" : "hidden sm:flex"
               }`}
           >
             <p
@@ -43,8 +43,8 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/General physician")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === "General physician"
-                  ? "bg-indigo-100 text-black"
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer ${speciality === "General physician"
+                  ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white"
                   : ""
                 }`}
             >
@@ -56,7 +56,7 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/Gynecologist")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === "Gynecologist" ? "bg-indigo-100 text-black" : ""
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer ${speciality === "Gynecologist" ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white" : ""
                 }`}
             >
               Gynecologist
@@ -67,7 +67,7 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/Dermatologist")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === "Dermatologist" ? "bg-indigo-100 text-black" : ""
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer ${speciality === "Dermatologist" ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white" : ""
                 }`}
             >
               Dermatologist
@@ -78,8 +78,8 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/Pediatricians")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer 
-              ${speciality === "Pediatricians" ? "bg-indigo-100 text-black" : ""
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer 
+              ${speciality === "Pediatricians" ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white" : ""
                 }`}
             >
               Pediatricians
@@ -90,7 +90,7 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/Neurologist")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === "Neurologist" ? "bg-indigo-100 text-black" : ""
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer ${speciality === "Neurologist" ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white" : ""
                 }`}
             >
               Neurologist
@@ -101,8 +101,8 @@ const Doctors = () => {
                   ? navigate(`/doctors`)
                   : navigate("/doctors/Gastroenterologist")
               }
-              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 rounded transition-all cursor-pointer ${speciality === "Gastroenterologist"
-                  ? "bg-indigo-100 text-black"
+              className={`w-[91vw] sm:w-auto pl-3 py-1.5 pr-16 border border-gray-300 dark:border-gray-600 rounded transition-all cursor-pointer ${speciality === "Gastroenterologist"
+                  ? "bg-indigo-100 text-black dark:bg-indigo-900 dark:text-white"
                   : ""
                 }`}
             >
@@ -117,10 +117,10 @@ const Doctors = () => {
               {filterDoc.map((item, index) => (
                 <div
                   onClick={() => navigate(`/appointment/${item._id}`)}
-                  className="border border-blue-200 rounded-xl overflow-hidden cursor-pointer hover:scale-110 transition-all duration-500"
+                  className="border border-blue-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-xl overflow-hidden cursor-pointer hover:scale-110 transition-all duration-500"
                   key={index}
                 >
-                  <img className="bg-blue-50" src={item.image} alt="" />
+                  <img className="bg-blue-50 dark:bg-gray-700" src={item.image} alt="" />
                   <div className="p-4">
                     <div
                       className={`flex items-center gap-2 text-sm text-center ${item.available ? " text-green-500" : "text-gray-500"
@@ -132,10 +132,17 @@ const Doctors = () => {
                       ></p>{" "}
                       <p>{item.available ? "Available" : "Not Available"}</p>
                     </div>
-                    <p className="text-gray-900 text-lg font-medium ">
+                    <p className="text-gray-900 dark:text-white text-lg font-medium ">
                       {item.name}
                     </p>
-                    <p className="text-gray-600 text-sm">{item.speciality}</p>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm">{item.speciality}</p>
+                    {item.averageRating > 0 && (
+                       <div className="mt-2 flex items-center gap-1 text-sm bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 w-fit px-2 py-0.5 rounded-md border border-yellow-100 dark:border-yellow-800">
+                         <span>★</span>
+                         <span className="font-semibold">{item.averageRating}</span>
+                         <span className="text-xs text-yellow-500/80">({item.totalRatings})</span>
+                       </div>
+                    )}
                   </div>
                 </div>
               ))}

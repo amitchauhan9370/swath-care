@@ -317,6 +317,111 @@ const verifyRazorpay = async (req, res) => {
     res.json({ success: false, message: error.message });
   }
 };
+// API to rate a doctor
+const rateDoctor = async (req, res) => {
+  try {
+    const { userId, docId, rating, review } = req.body;
+
+    if (!docId || !rating || !review) {
+      return res.json({ success: false, message: "Missing required details" });
+    }
+
+    // Check if user has an appointment with this doctor
+    const hasAppointment = await appointmentModel.findOne({ userId, docId });
+    if (!hasAppointment) {
+      return res.json({ success: false, message: "You must have an appointment with this doctor to leave a review." });
+    }
+
+    const docData = await doctorModel.findById(docId);
+    if (!docData) {
+      return res.json({ success: false, message: "Doctor not found" });
+    }
+
+    const userData = await userModel.findById(userId);
+
+    // Initialize ratings array if missing
+    if (!docData.ratings) {
+      docData.ratings = [];
+    }
+
+    const newRatingObj = {
+      userId,
+      userName: userData.name,
+      rating: Number(rating),
+      review,
+      date: Date.now()
+    };
+
+    // Check if user already rated. If so, update it, else push new.
+    let ratingsArray = [...docData.ratings];
+    const existingRatingIndex = ratingsArray.findIndex(r => r.userId === userId);
+
+    if (existingRatingIndex >= 0) {
+      ratingsArray[existingRatingIndex] = newRatingObj;
+    } else {
+      ratingsArray.push(newRatingObj);
+    }
+
+    // Calculate average rating
+    const totalRatings = ratingsArray.length;
+    const sumRatings = ratingsArray.reduce((acc, curr) => acc + curr.rating, 0);
+    const averageRating = totalRatings > 0 ? (sumRatings / totalRatings).toFixed(1) : 0;
+
+    await doctorModel.findByIdAndUpdate(docId, {
+      ratings: ratingsArray,
+      averageRating: Number(averageRating),
+      totalRatings: totalRatings
+    });
+
+    res.json({ success: true, message: "Rating submitted successfully!" });
+  } catch (error) {
+    console.log("error:", error);
+    res.json({ success: false, message: error.message });
+  }
+};
+
+// API to delete a user's review for a doctor
+const deleteReview = async (req, res) => {
+  try {
+    const { userId, docId } = req.body;
+
+    if (!docId) {
+      return res.json({ success: false, message: "Missing required details" });
+    }
+
+    const docData = await doctorModel.findById(docId);
+    if (!docData || !docData.ratings) {
+      return res.json({ success: false, message: "Doctor or reviews not found" });
+    }
+
+    let ratingsArray = [...docData.ratings];
+    const existingRatingIndex = ratingsArray.findIndex(r => r.userId === userId);
+
+    if (existingRatingIndex >= 0) {
+      // Remove the user's review
+      ratingsArray.splice(existingRatingIndex, 1);
+
+      // Recalculate average rating
+      const totalRatings = ratingsArray.length;
+      const sumRatings = ratingsArray.reduce((acc, curr) => acc + curr.rating, 0);
+      const averageRating = totalRatings > 0 ? (sumRatings / totalRatings).toFixed(1) : 0;
+
+      await doctorModel.findByIdAndUpdate(docId, {
+        ratings: ratingsArray,
+        averageRating: Number(averageRating),
+        totalRatings: totalRatings
+      });
+
+      res.json({ success: true, message: "Review deleted successfully" });
+    } else {
+      res.json({ success: false, message: "Review not found" });
+    }
+  } catch (error) {
+    console.log("error:", error);
+    res.json({ success: false, message: error.message });
+  }
+};
+
 export {
   registerUser,
   loginUser,
@@ -327,4 +432,6 @@ export {
   cancelAppointment,
   paymentRazorpay,
   verifyRazorpay,
+  rateDoctor,
+  deleteReview,
 };

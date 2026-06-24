@@ -11,9 +11,45 @@ const MyProfile = () => {
 
   const [isEdit, setEdit] = useState(false);
   const [image, setImage] = useState(false);
+  const [isMinor, setIsMinor] = useState(false);
+
+  const today = new Date();
+  const maxMinorDate =
+    today.getFullYear() +
+    "-" +
+    String(today.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(today.getDate()).padStart(2, "0");
+  const eighteenYrs = new Date(
+    today.getFullYear() - 18,
+    today.getMonth(),
+    today.getDate()
+  );
+  const maxNormalDate =
+    eighteenYrs.getFullYear() +
+    "-" +
+    String(eighteenYrs.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(eighteenYrs.getDate()).padStart(2, "0");
 
   const updateUserProfileData = async () => {
     try {
+      if (userData.dob) {
+        if (!isMinor && userData.dob > maxNormalDate) {
+          toast.error("You must be at least 18 years old or check the minor box");
+          return;
+        }
+        if (isMinor && userData.dob > maxMinorDate) {
+          toast.error("Date of birth cannot be in the future");
+          return;
+        }
+      }
+
+      if (!userData.phone || userData.phone.length !== 10 || !/^\d+$/.test(userData.phone)) {
+        toast.error("Phone number must be exactly 10 digits");
+        return;
+      }
+
       const formData = new FormData();
       formData.append("name", userData.name);
       formData.append("phone", userData.phone);
@@ -73,7 +109,7 @@ const MyProfile = () => {
           )}
           {isEdit ? (
             <input
-              className="bg-gray-50 text-3xl font-medium max-w-60 mt-4 capitalize"
+              className="bg-gray-50 dark:bg-gray-800 dark:text-white text-3xl font-medium max-w-60 mt-4 capitalize px-2"
               value={userData.name}
               type="text"
               onChange={(e) =>
@@ -81,27 +117,31 @@ const MyProfile = () => {
               }
             />
           ) : (
-            <p className="font-medium text-3xl text-neutral-800 mt-4 capitalize">
+            <p className="font-medium text-3xl text-neutral-800 dark:text-neutral-100 mt-4 capitalize">
               {userData.name}
             </p>
           )}
-          <hr className=" bg-zinc-400 h-[1px] border-none" />
+          <hr className=" bg-zinc-400 dark:bg-zinc-600 h-[1px] border-none" />
           <div>
-            <p className="text-neutral-500 underline mt-3">
+            <p className="text-neutral-500 dark:text-neutral-400 underline mt-3">
               CONTACT INFORMATION
             </p>
-            <div className="grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700 ">
+            <div className="grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700 dark:text-neutral-300">
               <p className="font-medium ">Email id:</p>
               <p className="text-blue-500">{userData.email}</p>
               <p className="font-medium">Phone:</p>
               {isEdit ? (
                 <input
-                  className="bg-gray-100 max-w-52"
+                  className="bg-gray-100 dark:bg-gray-800 dark:text-white max-w-52 px-2"
                   value={userData.phone}
                   type="text"
-                  onChange={(e) =>
-                    setUserData((prev) => ({ ...prev, phone: e.target.value }))
-                  }
+                  maxLength={10}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (/^\d*$/.test(value)) {
+                      setUserData((prev) => ({ ...prev, phone: value }));
+                    }
+                  }}
                 />
               ) : (
                 <p className="text-blue-500">{userData.phone}</p>
@@ -111,7 +151,7 @@ const MyProfile = () => {
               {isEdit ? (
                 <p>
                   <input
-                    className="bg-gray-50"
+                    className="bg-gray-50 dark:bg-gray-800 dark:text-white px-2 mb-1"
                     value={userData.address?.line1}
                     type="text"
                     onChange={(e) =>
@@ -123,7 +163,7 @@ const MyProfile = () => {
                   />
                   <br />
                   <input
-                    className="bg-gray-50"
+                    className="bg-gray-50 dark:bg-gray-800 dark:text-white px-2"
                     value={userData.address?.line2}
                     type="text"
                     onChange={(e) =>
@@ -135,7 +175,7 @@ const MyProfile = () => {
                   />
                 </p>
               ) : (
-                <p className="text-gray-500">
+                <p className="text-gray-500 dark:text-gray-400">
                   {userData.address.line1}
 
                   <br />
@@ -145,12 +185,12 @@ const MyProfile = () => {
             </div>
           </div>
           <div>
-            <p className="text-neutral-500 underline mt-3">BASIC INFORMATION</p>
-            <div className="grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700">
+            <p className="text-neutral-500 dark:text-neutral-400 underline mt-3">BASIC INFORMATION</p>
+            <div className="grid grid-cols-[1fr_3fr] gap-y-2.5 mt-3 text-neutral-700 dark:text-neutral-300">
               <p className="font-medium">Gender:</p>
               {isEdit ? (
                 <select
-                  className="max-w-20 bg-gray-100"
+                  className="max-w-20 bg-gray-100 dark:bg-gray-800 dark:text-white"
                   onChange={(e) =>
                     setUserData((prev) => ({ ...prev, gender: e.target.value }))
                   }
@@ -165,14 +205,28 @@ const MyProfile = () => {
 
               <p className="font-medium">Birthday</p>
               {isEdit ? (
-                <input
-                  className="max-w-28 bg-gray-100"
-                  type="date"
-                  value={userData.dob}
-                  onChange={(e) =>
-                    setUserData((prev) => ({ ...prev, dob: e.target.value }))
-                  }
-                />
+                <div>
+                  <input
+                    className="max-w-32 bg-gray-100 dark:bg-gray-800 dark:text-white px-2"
+                    type="date"
+                    max={isMinor ? maxMinorDate : maxNormalDate}
+                    value={userData.dob}
+                    onChange={(e) =>
+                      setUserData((prev) => ({ ...prev, dob: e.target.value }))
+                    }
+                  />
+                  <div className="flex items-center gap-2 mt-2">
+                    <input
+                      type="checkbox"
+                      id="isMinor"
+                      checked={isMinor}
+                      onChange={(e) => setIsMinor(e.target.checked)}
+                    />
+                    <label htmlFor="isMinor" className="text-xs text-neutral-600">
+                      Registering for a minor (under 18)
+                    </label>
+                  </div>
+                </div>
               ) : (
                 <p className="text-gray-400"> {userData.dob}</p>
               )}

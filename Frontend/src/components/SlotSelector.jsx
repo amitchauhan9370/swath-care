@@ -33,7 +33,7 @@ const SlotSelector = ({ docSlots, slotIndex, slotTime, setSlotTime }) => {
       {/* Left Arrow Button */}
       <div className="flex mr-2">
         <button
-          className="p-2 bg-gray-100 rounded-full shadow-md hover:bg-gray-300 transition"
+          className="p-2 bg-gray-100 dark:bg-gray-800 rounded-full shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 transition dark:text-white"
           onClick={scrollLeft}
         >
           <FaChevronLeft size={15} />
@@ -54,7 +54,7 @@ const SlotSelector = ({ docSlots, slotIndex, slotTime, setSlotTime }) => {
                 className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer snap-end ${
                   item.time === slotTime
                     ? "bg-primary text-white"
-                    : "text-gray-400 border border-gray-300"
+                    : "text-gray-400 border border-gray-300 dark:border-gray-600 dark:text-gray-300"
                 }`}
                 key={index}
               >
@@ -69,7 +69,7 @@ const SlotSelector = ({ docSlots, slotIndex, slotTime, setSlotTime }) => {
       {/* Right Arrow Button */}
       <div className="flex ml-2">
         <button
-          className=" p-2 bg-gray-100 rounded-full shadow-md hover:bg-gray-300 transition "
+          className=" p-2 bg-gray-100 dark:bg-gray-800 rounded-full shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 transition dark:text-white"
           onClick={scrollRight}
         >
           <FaChevronRight size={15} />

@@ -5,14 +5,19 @@ import { AppContext } from "../context/AppContext";
 const Navbar = () => {
   const navigate = useNavigate();
   const [showMenu, setShowMenu] = useState(false);
-  const { token, setToken, userData } = useContext(AppContext);
+  const { token, setToken, userData, theme, setTheme } = useContext(AppContext);
 
   const logout = () => {
     setToken(false);
     localStorage.removeItem("token");
   };
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
+  };
+
   return (
-    <div className="flex sticky top-0 bg-white/90 z-10 items-center justify-between text-sm py-4 mb-5 border-b border-b-gray-400">
+    <div className="flex sticky top-0 bg-white/90 dark:bg-gray-900/90 z-10 items-center justify-between text-sm py-4 mb-5 border-b border-b-gray-400 dark:text-gray-100">
       <img
         onClick={() => navigate("/")}
         className="w-44 cursor-pointer"
@@ -38,12 +43,21 @@ const Navbar = () => {
         </NavLink>
       </ul>
       <div className="flex items-center gap-4">
+        {/* Theme Toggle Button */}
+        <button
+          onClick={toggleTheme}
+          className="text-2xl p-1 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+          aria-label="Toggle Theme"
+        >
+          {theme === "light" ? "🌙" : "☀️"}
+        </button>
+
         {token && userData ? (
           <div className=" flex items-center gap-2 cursor-pointer group relative">
             <img className="w-8 h-8 rounded-full" src={userData.image} alt="" />
             <img className="w-2.5" src={assets.dropdown_icon} alt="" />
             <div className="absolute top-0 right-0  pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block">
-              <div className="min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4 ">
+              <div className="min-w-48 bg-stone-100 dark:bg-gray-800 dark:text-gray-200 rounded flex flex-col gap-4 p-4 ">
                 <p
                   onClick={() => navigate("/my-profile")}
                   className=" hover:text-black cursor-pointer"

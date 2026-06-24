@@ -54,37 +54,38 @@ const DoctorProfile = () => {
             />
           </div>
 
-          <div className="flex-1 border border-stone-100 rounded-lg p-8 py-7 bg-white">
+          <div className="flex-1 border border-stone-100 dark:border-gray-700 rounded-lg p-8 py-7 bg-white dark:bg-gray-800">
             {/* ---docinfo name degree experience */}
-            <p className="flex items-center gap-2 text-3xl font-medium text-gray-600">
+            <p className="flex items-center gap-2 text-3xl font-medium text-gray-600 dark:text-gray-300">
               {profileData.name}
             </p>
-            <div className="flex items-center gap-2 mt-1 text-gray-600">
+            <div className="flex items-center gap-2 mt-1 text-gray-600 dark:text-gray-400">
               <p>
                 {profileData.degree} -{profileData.speciality}
               </p>
-              <button className="py-0.5 px-2 border text-xs rounded-full ">
+              <button className="py-0.5 px-2 border dark:border-gray-600 text-xs rounded-full ">
                 {profileData.experience}
               </button>
             </div>
 
             {/* Doct about */}
             <div>
-              <p className="flex item-center gap-1 text-sm font-medium text-neutral-800 mt-3">
+              <p className="flex item-center gap-1 text-sm font-medium text-neutral-800 dark:text-neutral-200 mt-3">
                 About:
               </p>
-              <p className="text-sm text-gray-600 max-w-[700px] mt-3">
-                {profileData.about}
+              <p className="text-sm text-gray-600 dark:text-gray-400 max-w-[700px] mt-3">
+                {profileData.about ? profileData.about.replace(/Dr\.?\s*Davis/gi, profileData.name) : ""}
               </p>
             </div>
 
-            <p className="text-gray-600 font-medium mt-4">
+            <p className="text-gray-600 dark:text-gray-400 font-medium mt-4">
               Appointment fee:{" "}
-              <span className="text-gray-800">
+              <span className="text-gray-800 dark:text-gray-200">
                 {currency}
                 {isEdit ? (
                   <input
                     type="number"
+                    className="border dark:bg-gray-700 dark:border-gray-600 rounded px-2 outline-none w-24"
                     onChange={(e) =>
                       setProfileData((prev) => ({
                         ...prev,
@@ -99,12 +100,13 @@ const DoctorProfile = () => {
               </span>
             </p>
 
-            <div className="flex gap-2 py-2">
+            <div className="flex gap-2 py-2 dark:text-gray-300">
               <p>Address:</p>
               <p className="text-sm">
                 {isEdit ? (
                   <input
                     type="text"
+                    className="border dark:bg-gray-700 dark:border-gray-600 rounded px-2 outline-none mb-1 w-full"
                     onChange={(e) =>
                       setProfileData((prev) => ({
                         ...prev,
@@ -120,6 +122,7 @@ const DoctorProfile = () => {
                 {isEdit ? (
                   <input
                     type="text"
+                    className="border dark:bg-gray-700 dark:border-gray-600 rounded px-2 outline-none w-full"
                     onChange={(e) =>
                       setProfileData((prev) => ({
                         ...prev,
@@ -134,7 +137,7 @@ const DoctorProfile = () => {
               </p>
             </div>
 
-            <div className="flex gap-1 pt-2">
+            <div className="flex gap-1 pt-2 dark:text-gray-300">
               <input
                 onChange={() =>
                   isEdit &&
@@ -152,14 +155,14 @@ const DoctorProfile = () => {
             {isEdit ? (
               <button
                 onClick={updateProfile}
-                className="px-4 py-1 border border-primary text-sm rounded-full mt-5 hover:bg-primary hover:text-white transition-all"
+                className="px-4 py-1 border border-primary text-sm dark:text-white rounded-full mt-5 hover:bg-primary hover:text-white transition-all"
               >
                 save
               </button>
             ) : (
               <button
                 onClick={() => setIsEdit(true)}
-                className="px-4 py-1 border border-primary text-sm rounded-full mt-5 hover:bg-primary hover:text-white transition-all"
+                className="px-4 py-1 border border-primary text-sm dark:text-white rounded-full mt-5 hover:bg-primary hover:text-white transition-all"
               >
                 edit
               </button>

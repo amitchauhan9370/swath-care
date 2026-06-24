@@ -10,6 +10,8 @@ import {
   cancelAppointment,
   paymentRazorpay,
   verifyRazorpay,
+  rateDoctor,
+  deleteReview,
 } from "../controllers/userController.js";
 import authUser from "../middlewares/authUser.js";
 import upload from "../middlewares/multer.js";
@@ -30,5 +32,7 @@ userRouter.get("/appointments", authUser, listAppointment);
 userRouter.post("/cancle-appointment", authUser, cancelAppointment);
 userRouter.post("/payment-razorpay", authUser, paymentRazorpay);
 userRouter.post("/verify-razorpay", authUser, verifyRazorpay);
+userRouter.post("/rate-doctor", authUser, rateDoctor);
+userRouter.post("/delete-review", authUser, deleteReview);
 
 export default userRouter;

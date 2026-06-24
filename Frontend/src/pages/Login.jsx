@@ -57,8 +57,8 @@ const Login = () => {
   }, [token]);
   return (
     <form onSubmit={onSubmitHandler} className="min-h-[80vh] flex items-center">
-      <div className="flex flex-col gap-3 m-auto items-start p-8 min-w-[320px] sm:min-w-96 border rounded-xl text-zinc-600 text-sm shadow-lg ">
-        <p className="text-2xl font-semibold">
+      <div className="flex flex-col gap-3 m-auto items-start p-8 min-w-[320px] sm:min-w-96 border dark:border-gray-700 rounded-xl text-zinc-600 dark:text-zinc-300 text-sm shadow-lg dark:bg-gray-800">
+        <p className="text-2xl font-semibold dark:text-white">
           {state === "Sign Up" ? "Create Account" : "Login"}
         </p>
         <p>
@@ -70,7 +70,7 @@ const Login = () => {
           <div className="w-full">
             <p>Full Name</p>
             <input
-              className="border border-zinc-300 rounded w-full p-2 mt-1"
+              className="border border-zinc-300 dark:border-gray-600 rounded w-full p-2 mt-1 dark:bg-gray-700 dark:text-white"
               type="text"
               onChange={(e) => setName(e.target.value)}
               value={name}
@@ -82,7 +82,7 @@ const Login = () => {
         <div className="w-full">
           <p>Email</p>
           <input
-            className="border border-zinc-300 rounded w-full p-2 mt-1"
+            className="border border-zinc-300 dark:border-gray-600 rounded w-full p-2 mt-1 dark:bg-gray-700 dark:text-white"
             type="email"
             onChange={(e) => setEmail(e.target.value)}
             value={email}
@@ -92,7 +92,7 @@ const Login = () => {
         <div className="w-full">
           <p>Password</p>
           <input
-            className="border border-zinc-300 rounded w-full p-2 mt-1"
+            className="border border-zinc-300 dark:border-gray-600 rounded w-full p-2 mt-1 dark:bg-gray-700 dark:text-white"
             type="password"
             onChange={(e) => setPassword(e.target.value)}
             value={password}

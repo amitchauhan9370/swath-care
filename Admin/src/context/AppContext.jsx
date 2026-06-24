@@ -5,8 +5,11 @@ import axios from "axios";
 export const AppContext = createContext();
 
 const AppContextProvider = (props) => {
-  const currency = "$";
+  const currency = "inr";
   const [isLoading, setIsLoading] = useState(false);
+  const [theme, setTheme] = useState(
+    localStorage.getItem("adminTheme") ? localStorage.getItem("adminTheme") : "light"
+  );
   console.log("isLoading:", isLoading);
   const calculateAge = (dob) => {
     const today = new Date();
@@ -30,6 +33,16 @@ const AppContextProvider = (props) => {
     "Nov",
     "Dec",
   ];
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    localStorage.setItem("adminTheme", theme);
+  }, [theme]);
   useEffect(() => {
     // request intercepter
     axios.interceptors.request.use(
@@ -65,6 +78,8 @@ const AppContextProvider = (props) => {
     currency,
     isLoading,
     setIsLoading,
+    theme,
+    setTheme,
   };
 
   return (

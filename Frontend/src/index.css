@@ -6,6 +6,10 @@
 * {
   font-family: Arial, Helvetica, sans-serif;
 }
+
+body {
+  @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+}
 /* for uderline effect for active tab */
 .active hr {
   @apply block;

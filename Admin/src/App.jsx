@@ -16,6 +16,8 @@ import { DoctorContext } from "./context/DontorContext";
 import DoctorDashboard from "./pages/Doctor/DoctorDashboard";
 import DoctorAppointmets from "./pages/Doctor/DoctorAppointments";
 import DoctorProfile from "./pages/Doctor/DoctorProfile";
+import Report from "./pages/Doctor/Report";
+import PrintLayout from "./pages/Doctor/PrintLayout";
 import TopLoadingBar from "./components/TopLoadingBar";
 const App = () => {
   const { aToken } = useContext(AdminContext);
@@ -24,7 +26,7 @@ const App = () => {
   return aToken || dToken ? (
     <>
       {isLoading && <TopLoadingBar />}
-      <div className="bg-[#F8F9FD]">
+      <div className="bg-[#F8F9FD] dark:bg-gray-900 min-h-screen">
         <ToastContainer />
         <Navbar />
         <div className="flex items-start">
@@ -45,6 +47,8 @@ const App = () => {
               element={<DoctorAppointmets />}
             />
             <Route path="/doctor-profile" element={<DoctorProfile />} />
+            <Route path="/doctor-report" element={<Report />} />
+            <Route path="/doctor-printlayout" element={<PrintLayout />} />
           </Routes>
         </div>
       </div>

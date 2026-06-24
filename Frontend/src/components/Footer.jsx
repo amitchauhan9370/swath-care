@@ -6,7 +6,7 @@ const Footer = () => {
         {/* --------------left section-------------- */}
         <div>
           <img className="mb-5 w-40" src={assets.DocLogo} alt="" />
-          <p className="w-full md:w-2/3 text-gray-600 leading-6">
+          <p className="w-full md:w-2/3 text-gray-600 dark:text-gray-400 leading-6">
             swasthcare: Bridging the gap between doctors and patients with
             seamless appointment management, secure prescriptions, and
             personalized healthcare solutions. Your health, our priority.
@@ -15,8 +15,8 @@ const Footer = () => {
 
         {/* --------------center section-------------- */}
         <div>
-          <p className="text-xl font-medium mb-5">COMPANY</p>
-          <ul className="flex flex-col gap-2 text-gray-600">
+          <p className="text-xl font-medium mb-5 dark:text-gray-200">COMPANY</p>
+          <ul className="flex flex-col gap-2 text-gray-600 dark:text-gray-400">
             <li>Home</li>
             <li>About us</li>
             <li>Contact us</li>
@@ -26,8 +26,8 @@ const Footer = () => {
 
         {/* --------------right section-------------- */}
         <div>
-          <p className="text-xl font-medium mb-5">GET IN TOUCH</p>
-          <ul className="flex flex-col gap-2 text-gray-600">
+          <p className="text-xl font-medium mb-5 dark:text-gray-200">GET IN TOUCH</p>
+          <ul className="flex flex-col gap-2 text-gray-600 dark:text-gray-400">
             <li> Tel: (415) 555‑0132 </li>
             <li>help@swasthcare.com</li>
           </ul>
@@ -35,9 +35,9 @@ const Footer = () => {
       </div>
       <div>
         {/* -----------copy right text--------- */}
-        <hr />
-        <p className="py-5 text-sm text-center">
-          Copyright © 2024 - All Right Reserved.
+        <hr className="dark:border-gray-700" />
+        <p className="py-5 text-sm text-center dark:text-gray-400">
+          Copyright © 2026 - All Right Reserved.
         </p>
       </div>
     </div>

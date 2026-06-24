@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 export const AppContext = createContext();
 
 const AppContextProvider = (props) => {
-  const currencySymbol = "$";
+  const currencySymbol = "inr";
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const [isLoading, setIsLoading] = useState(false);
   console.log("isLoading:", isLoading);
@@ -14,6 +14,30 @@ const AppContextProvider = (props) => {
     localStorage.getItem("token") ? localStorage.getItem("token") : ""
   );
   const [userData, setUserData] = useState(false);
+  const [theme, setTheme] = useState(
+    localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
+  );
+
+  const [reviews, setReviews] = useState(() => {
+    const saved = localStorage.getItem('hospitalReviews_v3');
+    if (saved) return JSON.parse(saved);
+    return [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('hospitalReviews_v3', JSON.stringify(reviews));
+  }, [reviews]);
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
   const getDoctorsData = async () => {
     try {
       const { data } = await axios.get(backendUrl + "/api/doctor/list");
@@ -90,6 +114,10 @@ const AppContextProvider = (props) => {
     loadUserProfileData,
     isLoading,
     setIsLoading,
+    theme,
+    setTheme,
+    reviews,
+    setReviews,
   };
   return (
     <AppContext.Provider value={value}>{props.children}</AppContext.Provider>

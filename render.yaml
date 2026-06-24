@@ -1,0 +1,74 @@
+services:
+  # 1. Backend Web Service (Node.js)
+  - type: web
+    name: swath-care-backend
+    runtime: node
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: MONGODB_CONNECTION_STRING
+        sync: false # You will enter your MongoDB Atlas URI in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true # Render will automatically generate a secure JWT secret
+      - key: CLOUDINARY_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+
+  # 2. Patient Frontend (Static Site)
+  - type: web
+    name: swath-care-frontend
+    runtime: static
+    rootDir: Frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_BACKEND_URL
+        fromService:
+          type: web
+          name: swath-care-backend
+          property: host
+
+  # 3. Admin Panel (Static Site)
+  - type: web
+    name: swath-care-admin
+    runtime: static
+    rootDir: Admin
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_BACKEND_URL
+        fromService:
+          type: web
+          name: swath-care-backend
+          property: host

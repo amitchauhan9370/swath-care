@@ -1,7 +1,9 @@
 import "dotenv/config";
 import dns from "dns";
-if (!process.env.RENDER) {
+try {
   dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch (err) {
+  console.warn("Warning: Could not set DNS servers:", err.message);
 }
 import express, { application } from "express";
 import cors from "cors";

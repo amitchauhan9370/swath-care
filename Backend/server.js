@@ -1,6 +1,8 @@
 import "dotenv/config";
 import dns from "dns";
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+if (!process.env.RENDER) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 import express, { application } from "express";
 import cors from "cors";
 import connectDB from "./config/mongodb.js";
